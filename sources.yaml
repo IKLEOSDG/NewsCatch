@@ -1,0 +1,36 @@
+# 你可以在这里增删来源。sitemap/rss 用来抓“官方稿/新闻稿”；gdelt 用来在全网发现可能的“transcript/remarks/statement”页面。
+#
+# 注意：不同站点对 robots/频率限制不同；请自行确保合规使用。
+
+sources:
+  - id: trump_official
+    person: trump
+    kind: sitemap
+    sitemap_url: https://www.donaldjtrump.com/sitemap.xml
+    include_regex:
+      - "/news/"
+      - "/press-releases/"
+    exclude_regex: []
+
+  - id: vance_senate
+    person: vance
+    kind: sitemap
+    sitemap_url: https://www.vance.senate.gov/sitemap.xml
+    include_regex:
+      - "/news/"
+      - "/press-releases/"
+      - "/media/"
+    exclude_regex: []
+
+  - id: gdelt_trump
+    person: trump
+    kind: gdelt
+    queries:
+      - '("Donald Trump" OR "President Trump" OR Trump) (transcript OR remarks OR statement OR interview)'
+
+  - id: gdelt_vance
+    person: vance
+    kind: gdelt
+    queries:
+      - '("J.D. Vance" OR "JD Vance" OR Vance) (transcript OR remarks OR statement OR interview)'
+
